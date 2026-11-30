@@ -73,6 +73,6 @@ See the [`index`](/docs/cli/commands/index-command) command and the [Configurati
 
 - Never commit `ODOOPACK_AUTH` or raw tokens to the repository.
 - `odoopack logout` only forgets a token on this machine. To revoke it, remove it in the registry under your profile, **Tokens**.
-- In CI, store the token as a secret and pass it through the environment. See [CI with GitHub Actions](/docs/cli/guides/ci-github-actions).
+- In CI, sign in through workload identity, or store the token as a secret and pass it through the environment. See [setup-odoopack](/docs/setup-odoopack/guides/authentication).
 - A token is only sent over `https`. Plain `http` is allowed for `localhost` and loopback addresses, for a registry under development; for any other `http://` index that has a token, odoopack stops with an error that names the URL.
 - When a registry redirects to another scheme, host or port, the token is not sent along, and a redirect from `https` to `http` is refused.

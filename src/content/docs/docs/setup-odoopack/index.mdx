@@ -3,11 +3,55 @@ title: setup-odoopack
 description: Install the CLI in GitHub and Forgejo Actions, with auth and caching.
 ---
 
-`setup-odoopack` installs the odoopack CLI in a GitHub or Forgejo Actions job, signs it in to a private registry and caches the package store.
+`setup-odoopack` installs the odoopack CLI in a GitHub or Forgejo Actions job and adds it to the `PATH`. It can also sign the job in to a private registry and cache the package store between runs.
+
+## GitHub Actions
 
 ```yaml
-- uses: wimwenigerkind/setup-odoopack@v0
-  with:
-    cache: true
-- run: odoopack install
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: wimwenigerkind/setup-odoopack@v0
+        with:
+          cache: true
+      - run: odoopack install --frozen-lockfile
 ```
+
+## Forgejo Actions
+
+Forgejo looks up a short `uses` on the instance's default actions server, not on GitHub, so name the action by its full URL:
+
+```yaml
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: https://github.com/wimwenigerkind/setup-odoopack@v0
+        with:
+          cache: true
+      - run: odoopack install --frozen-lockfile
+```
+
+Everything else works as on GitHub. [Authentication](/docs/setup-odoopack/guides/authentication) and [Caching](/docs/setup-odoopack/guides/caching) name the few differences.
+
+## Versions
+
+Two versions are involved, and they are chosen independently:
+
+- **The action**, by its tag in `uses`. `@v0` points at the newest `v0.x.y` release of the action and moves with each release, so a workflow picks up fixes without a change. Pin a full tag such as `@v0.4.0`, or a commit SHA, to keep the action fixed.
+- **The CLI**, by the `version` input. It defaults to `latest`; pin a tag from the [odoopack releases](https://github.com/wimwenigerkind/odoopack/releases) to keep the CLI fixed.
+
+```yaml
+- uses: wimwenigerkind/setup-odoopack@v0.4.0
+  with:
+    version: 0.0.13
+```
+
+The action verifies the downloaded binary against the checksums of the release and fails when they are missing or do not match.
+
+## Reproducible installs
+
+Commit `odoopack.json` and `odoopack.lock`, and install with `--frozen-lockfile`. The job then fails when the lockfile is missing or does not match the manifest, instead of resolving again on the runner. Run `odoopack install` locally and commit the lockfile to fix it. Setting `ODOOPACK_FROZEN_LOCKFILE=1` in the job's `env` does the same for every step.

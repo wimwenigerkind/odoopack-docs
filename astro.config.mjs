@@ -14,7 +14,7 @@ export default defineConfig({
   trailingSlash: 'never',
   // The docs are the whole site until there is a landing page. In the image
   // Caddy answers / with a real redirect before this page is reached.
-  redirects: { '/': '/docs' },
+  redirects: { '/': '/docs', '/docs/cli/guides/ci-github-actions': '/docs/setup-odoopack' },
   // Loading the next page on hover makes moving through the docs feel instant.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [

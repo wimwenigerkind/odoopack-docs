@@ -26,6 +26,10 @@ export const products = [
     label: 'setup-odoopack',
     icon: 'github',
     description: 'Install the CLI in GitHub and Forgejo Actions, with auth and caching.',
+    groups: [
+      { label: 'Guides', directory: 'guides' },
+      { label: 'Reference', directory: 'reference' },
+    ],
   },
   {
     id: 'formats',
