@@ -22,6 +22,8 @@ Add an addon by its package name:
 
 ```console
 $ odoopack require acme/health-check
+installing 1 package(s)
+  ✓ acme/health-check@19.0.2.1.0
 ✓ added acme/health-check@19.0.2.1.0 (1 package(s) installed, 0 removed)
 ```
 

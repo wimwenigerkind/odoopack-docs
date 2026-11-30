@@ -73,7 +73,7 @@ A package required in `odoopack.json` is resolved by that requirement, even when
 When the version does not meet another requirement on the package, resolution fails instead of letting the first requirement win, and names both requirements, each by the chain of packages it comes from:
 
 ```console
-conflicting requirements for acme/base-tools: the manifest requires 19.0.1.0.0 and resolved 19.0.1.0.0, but acme/other -> acme/health-check requires 19.0.2.0.0
+✗ conflicting requirements for acme/base-tools: the manifest requires 19.0.1.0.0 and resolved 19.0.1.0.0, but acme/other -> acme/health-check requires 19.0.2.0.0
 ```
 
 Nothing is written when resolution fails. Dependencies carry only the series for now, and a requirement in `odoopack.json` must already match the series, so in practice this applies once dependencies can ask for a version.

@@ -9,7 +9,10 @@ Re-resolve requirements against the registry and reinstall.
 
 ```console
 $ odoopack update
-updated 3 addon(s)
+installing 2 package(s)
+  ✓ acme/base-tools@19.0.1.2.0
+  ✓ acme/health-check@19.0.2.1.0
+✓ updated 2 addon(s)
 ```
 
 Aliases: `up`.

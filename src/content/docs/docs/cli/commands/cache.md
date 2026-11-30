@@ -43,7 +43,7 @@ Remove the packages no project uses any more.
 
 ```console
 $ odoopack cache prune
-removed 3 package(s), freed 1.2 MiB
+✓ removed 3 package(s), freed 1.2 MiB
 ```
 
 A package counts as used while a project still links to its files, so a package becomes unused once every project that installed it has removed it, switched to another version, or reinstalled it with `--no-cache`. No list of projects is kept.

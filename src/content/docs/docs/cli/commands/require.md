@@ -9,7 +9,9 @@ Add an addon dependency, pin it in the lockfile, and install it.
 
 ```console
 $ odoopack require acme/health-check@19.0.1.0.0
-added acme/health-check@19.0.1.0.0 (1 package(s) installed, 0 removed)
+installing 1 package(s)
+  ✓ acme/health-check@19.0.1.0.0
+✓ added acme/health-check@19.0.1.0.0 (1 package(s) installed, 0 removed)
 ```
 
 ## Usage
@@ -26,7 +28,9 @@ Aliases: `add`, `req`.
 
   ```console
   $ odoopack require acme/health-check
-  added acme/health-check@19.0.2.1.0 (1 package(s) installed, 0 removed)
+  installing 1 package(s)
+    ✓ acme/health-check@19.0.2.1.0
+  ✓ added acme/health-check@19.0.2.1.0 (1 package(s) installed, 0 removed)
   ```
 
   The manifest then holds `"acme/health-check": "19.0"`, and the lockfile pins the release it resolved to. There is no range syntax.

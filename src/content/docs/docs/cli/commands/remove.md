@@ -9,7 +9,7 @@ Remove an addon from the requirements, the lockfile, and the addons path.
 
 ```console
 $ odoopack remove acme/health-check
-removed acme/health-check@19.0.1.0.0 (2 package(s) removed, 0 installed)
+✓ removed acme/health-check@19.0.1.0.0 (2 package(s) removed, 0 installed)
 ```
 
 ## Usage
@@ -30,7 +30,7 @@ odoopack remove <addon>
 
    ```console
    $ odoopack remove acme/base-tools
-   cannot remove acme/base-tools: acme/health-check depend(s) on it
+   ✗ cannot remove acme/base-tools: acme/health-check depend(s) on it
    ```
 
 4. Like [install](/docs/cli/commands/install#the-odoopack-marker), it refuses an invalid `addons_dir` or a non-empty one without the `.odoopack` marker.

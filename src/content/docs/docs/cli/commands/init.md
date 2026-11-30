@@ -9,7 +9,7 @@ Initialize a new odoopack project by creating an `odoopack.json` manifest in the
 
 ```console
 $ odoopack init
-Initialized project "odoopack"
+✓ initialized project "my-project"
 ```
 
 Fails if an `odoopack.json` already exists.

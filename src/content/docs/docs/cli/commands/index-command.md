@@ -25,7 +25,7 @@ Add or replace an index. The name takes lowercase letters, digits, `_` and `-`. 
 
 ```console
 $ odoopack index add company https://registry.example.com
-added index company https://registry.example.com (registry)
+✓ added index company https://registry.example.com (registry)
 ```
 
 | Flag | Default | Description |
@@ -39,7 +39,7 @@ Remove a configured index. Aliases: `rm`, `delete`.
 
 ```console
 $ odoopack index remove company
-removed index company
+✓ removed index company
 ```
 
 ### `index list`

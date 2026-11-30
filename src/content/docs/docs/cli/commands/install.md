@@ -9,6 +9,10 @@ Install every required addon from the lockfile.
 
 ```console
 $ odoopack install
+installing 2 package(s)
+  ✓ acme/base-tools@19.0.1.2.0
+  ✓ acme/health-check@19.0.2.1.0
+✓ installed 2 package(s)
 ```
 
 Aliases: `i`.
@@ -51,7 +55,7 @@ Commit both `odoopack.json` and `odoopack.lock`. A fresh checkout followed by `o
 
 ```console
 $ odoopack install --frozen-lockfile
-odoopack.lock is out of date with odoopack.json; run 'odoopack install' without --frozen-lockfile (or 'odoopack update') and commit the lockfile
+✗ odoopack.lock is out of date with odoopack.json; run 'odoopack install' without --frozen-lockfile (or 'odoopack update') and commit the lockfile
 ```
 
 Use it in CI, so that a manifest change committed without its lockfile fails the build instead of installing versions nobody reviewed. `require`, `update` and `remove` always write the lockfile and do not take the flag.
