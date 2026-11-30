@@ -24,7 +24,7 @@ jobs:
       - run: bun run build
 
   # Pull requests only build the image; main pushes it as main-<sha>, the tag
-  # a deployment pins.
+  # a deployment pins, and as latest.
   image:
     needs: [site, gitleaks]
     runs-on: ubuntu-latest
@@ -46,6 +46,7 @@ jobs:
           images: ghcr.io/${{ github.repository }}
           tags: |
             type=sha,prefix={{branch}}-,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
             type=ref,event=pr
       - uses: docker/build-push-action@v7
         with:
