@@ -317,26 +317,3 @@ h1#_top {
   border-width: 1px;
   padding-inline: 0.45em;
 }
-
-.hero {
-  grid-template-columns: 100%;
-  padding-block: 4rem 2rem;
-}
-.hero h1 {
-  font-size: clamp(2.75rem, 5vw, 3.5rem);
-  line-height: 1.05;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.hero .tagline {
-  color: var(--sl-color-gray-3);
-}
-.hero .stack {
-  text-align: center;
-}
-.hero .copy {
-  align-items: center;
-}
-.hero .actions {
-  justify-content: center;
-}

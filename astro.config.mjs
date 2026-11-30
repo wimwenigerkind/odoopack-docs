@@ -27,6 +27,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       customCss: ['@fontsource-variable/geist', '@fontsource-variable/jetbrains-mono', './src/styles/theme.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/wimwenigerkind/odoopack' }],
+      editLink: { baseUrl: 'https://github.com/wimwenigerkind/odoopack-docs/edit/main/' },
       components: {
         Header: './src/components/overrides/Header.astro',
         Sidebar: './src/components/overrides/Sidebar.astro',

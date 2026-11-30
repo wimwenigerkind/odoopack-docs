@@ -1,24 +1,27 @@
 ---
-title: odoopack docs
+title: Documentation
 description: Documentation for odoopack, the package manager for Odoo addons.
 template: splash
-hero:
-  title: Build Odoo projects with odoopack
-  tagline: Declare the addons a project needs, pin them in a lockfile and install the same set everywhere.
-  actions:
-    - text: Get started with the CLI
-      link: /docs/cli
-      icon: right-arrow
-    - text: Run your own registry
-      link: /docs/registry
-      variant: minimal
+editUrl: false
 ---
 
+import { LinkCard, CardGrid } from '@astrojs/starlight/components'
 import ProductCard from '~/components/ProductCard.astro'
 import { href, products } from '~/products.mjs'
 
-## Products
+odoopack declares the addons an Odoo project needs, pins them in a lockfile and installs the same set on every machine and in CI.
 
 <div class="product-grid">
   {products.map((p) => <ProductCard title={p.label} icon={p.icon} href={href(p.id)} description={p.description} />)}
 </div>
+
+## Popular
+
+<CardGrid>
+  <LinkCard title="Install the CLI" href="/docs/cli/get-started/installation" />
+  <LinkCard title="Your first project" href="/docs/cli/get-started/first-project" />
+  <LinkCard title="Manifest (odoopack.json)" href="/docs/cli/reference/manifest" />
+  <LinkCard title="Lockfile (odoopack.lock)" href="/docs/cli/reference/lockfile" />
+  <LinkCard title="Private registries" href="/docs/cli/guides/private-registries" />
+  <LinkCard title="Commands" href="/docs/cli/commands" />
+</CardGrid>
