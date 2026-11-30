@@ -52,6 +52,12 @@ const current = topics.find((t) => t.isCurrent)
     position: relative;
     margin-bottom: 1.25rem;
   }
+  /* From this width on the header lists the products. */
+  @media (min-width: 72rem) {
+    .product-switcher {
+      display: none;
+    }
+  }
   summary {
     display: flex;
     align-items: center;

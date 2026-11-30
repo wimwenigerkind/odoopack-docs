@@ -1,11 +1,12 @@
 // The parts of odoopack, each with its own sidebar. The config builds the
 // topics from this list and the header its navigation; each group is a folder
 // below the product's folder in src/content/docs/docs.
+/** @type {{ id: string, label: string, icon: import('@astrojs/starlight/types').StarlightIcon, description: string, groups?: { label: string, directory: string }[] }[]} */
 export const products = [
   {
     id: 'cli',
     label: 'CLI',
-    icon: 'seti:shell',
+    icon: 'laptop',
     description: 'Declare, lock and install the addons of an Odoo project.',
     groups: [
       { label: 'Get started', directory: 'get-started' },
@@ -17,7 +18,7 @@ export const products = [
   {
     id: 'registry',
     label: 'Registry',
-    icon: 'cloud-download',
+    icon: 'server',
     description: 'Run your own registry for private addons, with teams and CI access.',
   },
   {
@@ -29,7 +30,7 @@ export const products = [
   {
     id: 'formats',
     label: 'Formats',
-    icon: 'seti:json',
+    icon: 'document',
     description: 'Package names, versions, digests and the registry API.',
   },
 ]
