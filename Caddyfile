@@ -1,0 +1,36 @@
+# A reverse proxy in front terminates TLS.
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+# Unprivileged user, so no port below 1024.
+:8080 {
+	root * {$SITE_ROOT:/srv}
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	@icons path *.svg *.png *.ico
+
+	# The later, more specific header wins.
+	route {
+		header Cache-Control no-cache
+		header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+		header @icons Cache-Control "public, max-age=86400"
+	}
+
+	# Pages are built as /about.html and answer at /about.
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

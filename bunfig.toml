@@ -1,0 +1,4 @@
+# Every dependency at an exact version, also the ones a generator adds, so the
+# lockfile is never the only record of what runs.
+[install]
+exact = true

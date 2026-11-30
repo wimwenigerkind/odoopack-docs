@@ -1,0 +1,35 @@
+version: '3'
+
+dotenv: ['.env']
+
+tasks:
+  default:
+    desc: List all available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  install:
+    desc: Install the dependencies
+    cmds:
+      - bun install
+
+  run:
+    desc: Run the dev server
+    cmds:
+      - bun run dev --port 4321
+
+  build:
+    desc: Build the static pages into dist/
+    cmds:
+      - bun run build
+
+  check:
+    desc: Type check the pages and the config
+    cmds:
+      - bun run astro check
+
+  image:
+    desc: Build the image
+    cmds:
+      - docker build -t odoopack-docs .

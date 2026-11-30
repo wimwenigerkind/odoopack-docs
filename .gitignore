@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.vscode/
+*.local
+.env
+.env.*
+!.env.example
+
+# Keys and credentials.
+secrets/
+
+dist/
+.astro/
+node_modules/

@@ -1,0 +1,13 @@
+.git
+.forgejo
+.github
+.idea
+.env
+.env.*
+secrets
+node_modules
+dist
+.astro
+Dockerfile
+.dockerignore
+Taskfile.yml

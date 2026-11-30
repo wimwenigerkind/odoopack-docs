@@ -1,0 +1,5 @@
+# The default rules. A test fixture that looks like a secret goes into a path
+# allowlist rather than a fingerprint, because the CI scans the git history
+# and its fingerprints carry the commit.
+[extend]
+useDefault = true

@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { dictionary } from '../i18n'
+
+const t = dictionary(Astro.currentLocale)
+---
+
+<Layout
+  title={t.home.title}
+  description={t.home.description}
+  path="/"
+  structuredData={{ '@context': 'https://schema.org', '@type': 'WebSite', name: t.siteName, url: Astro.site?.href }}
+>
+  <section class="hero">
+    <h1>{t.home.heading}</h1>
+    <p>{t.home.lead}</p>
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    padding: clamp(64px, 12vw, 160px) var(--gutter-x);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin: 0 0 16px;
+  }
+
+  p {
+    color: var(--fg-dim);
+    font-size: 1.125rem;
+    max-width: 60ch;
+    margin: 0;
+  }
+</style>
