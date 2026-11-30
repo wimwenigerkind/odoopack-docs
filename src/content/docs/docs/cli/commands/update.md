@@ -35,4 +35,8 @@ odoopack update [addon]
 - **Without an argument:** recomputes the whole lockfile from the current requirements and indexes, saves it, and reinstalls all addons.
 - **With an argument:** re-resolves that addon and its dependency tree; every other locked package keeps its locked version as long as it still satisfies its requirements. New dependencies are added to `odoopack.lock`, dependencies nothing needs any more are dropped, and the addon stays marked as `direct`. Then it installs every package whose locked version or distribution changed and deletes the directories of dropped packages.
 
-Since requirements are pinned to explicit versions, `update` picks up a change only when the version a requirement points to now resolves to a different distribution (for example a moved branch build), or when a requirement was edited in `odoopack.json`.
+What `update` picks up depends on the [constraint](/docs/cli/reference/manifest#constraints) of a requirement:
+
+- **Series** (`19.0`): the newest release of the series. Dependencies are resolved the same way, so they move to their newest release as well.
+- **Branch build** (`dev-19.0`): the current head of the branch.
+- **Release** (`19.0.1.0.0`): nothing; the requirement stays on that release until you change it in `odoopack.json`.

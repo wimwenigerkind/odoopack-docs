@@ -11,21 +11,30 @@ Initialize a manifest in the current directory:
 
 ```console
 $ odoopack init
-Initialized project "odoopack"
+✓ initialized project "my-project"
 ```
 
 This writes an `odoopack.json` with sensible defaults, including an addons path of `addons/odoopack/`.
 
 ## Add an addon
 
-Requirements are always pinned to an explicit version. Use `name@version`, where the version must exactly match a version advertised by the registry (for example a release version or a branch build):
+Add an addon by its package name:
+
+```console
+$ odoopack require acme/health-check
+✓ added acme/health-check@19.0.2.1.0 (1 package(s) installed, 0 removed)
+```
+
+`require` resolves the addon, updates `odoopack.json` and `odoopack.lock`, and installs that addon immediately. Without a version, the manifest gets the Odoo series of the project (`"acme/health-check": "19.0"`), and the lockfile pins the newest release of that series. [`odoopack update`](/docs/cli/commands/update) moves it to a newer release later.
+
+To stay on one release, or to follow a branch, give the version after `@`:
 
 ```console
 $ odoopack require acme/health-check@19.0.1.0.0
-Added acme/health-check@19.0.1.0.0
+$ odoopack require acme/health-check@dev-19.0
 ```
 
-`require` resolves the addon, updates `odoopack.json` and `odoopack.lock`, and installs that addon immediately.
+See [Constraints](/docs/cli/reference/manifest#constraints) for the forms a version takes.
 
 ## Install everything
 
