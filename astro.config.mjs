@@ -8,7 +8,7 @@ import { href, products } from './src/products.mjs'
 export default defineConfig({
   // Canonical addresses, the sitemap and robots.txt are absolute, and this is
   // their host.
-  site: 'https://example.com',
+  site: 'https://odoopack.dev',
   // Starlight writes "file" builds into its links as /about.html, so pages
   // build as about/index.html and Caddy answers /about without a redirect.
   trailingSlash: 'never',

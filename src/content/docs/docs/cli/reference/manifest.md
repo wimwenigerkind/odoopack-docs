@@ -25,7 +25,7 @@ The manifest describes your project: which addons it requires and which registri
     },
     {
       "name": "default",
-      "url": "https://odoopack.dev",
+      "url": "https://registry.odoopack.dev",
       "type": "registry"
     }
   ],
