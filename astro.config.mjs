@@ -35,6 +35,14 @@ export default defineConfig({
       },
       expressiveCode: {
         themes: ['github-dark-default', 'github-light-default'],
+        // The GitHub themes colour the output of a console block like code;
+        // muted text tells it apart from the command.
+        customizeTheme: (theme) => {
+          theme.settings.push({
+            scope: ['meta.output.shell-session'],
+            settings: { foreground: theme.type === 'dark' ? '#9198a1' : '#59636e' },
+          })
+        },
         styleOverrides: {
           borderRadius: 'var(--odp-radius)',
           borderColor: 'var(--sl-color-hairline)',
