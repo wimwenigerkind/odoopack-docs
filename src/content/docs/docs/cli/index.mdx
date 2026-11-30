@@ -1,12 +1,29 @@
 ---
 title: CLI
-description: Declare, lock and install the addons of an Odoo project.
+description: odoopack is a package manager for Odoo addons. It resolves addon dependencies from one or more registries, records exact versions in a lockfile, and installs the addons into your project's addons path.
 ---
 
-The odoopack CLI resolves addon dependencies from one or more registries, pins exact versions in `odoopack.lock` and installs the addons into your project's addons path.
+import { LinkCard, CardGrid } from '@astrojs/starlight/components'
+
+odoopack is a package manager for Odoo addons. It resolves addon dependencies from one or more registries, records exact versions in a lockfile, and installs the addons into your project's addons path.
+
+## How it works
+
+- A project is described by a manifest, `odoopack.json`, which lists the addons you require and the registries to resolve them from.
+- Resolved versions are pinned in a lockfile, `odoopack.lock`, so installs are reproducible.
+- Addons are materialized into an addons path (default `addons/odoopack/`) that you point Odoo at.
 
 ```console
 $ odoopack init
 $ odoopack require acme/health-check@19.0.1.0.0
 $ odoopack install
 ```
+
+## Next steps
+
+<CardGrid>
+  <LinkCard title="Install the CLI" description="Homebrew, Docker or a binary release." href="/docs/cli/get-started/installation" />
+  <LinkCard title="Your first project" description="Create a manifest, add an addon and install it." href="/docs/cli/get-started/first-project" />
+  <LinkCard title="Commands" description="Reference for every command." href="/docs/cli/commands" />
+  <LinkCard title="Manifest" description="The project file you edit and commit." href="/docs/cli/reference/manifest" />
+</CardGrid>

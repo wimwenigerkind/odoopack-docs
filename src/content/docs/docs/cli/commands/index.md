@@ -1,0 +1,30 @@
+---
+title: "Commands"
+description: "Every command operates on the manifest (`odoopack.json`) and lockfile (`odoopack.lock`) in the current directory, except `cache`, `login` and `logout`."
+sidebar:
+  order: 0
+  label: Overview
+---
+
+Every command operates on the manifest (`odoopack.json`) and lockfile (`odoopack.lock`) in the current directory, except `cache`, `login` and `logout`.
+
+| Command | Aliases | Description |
+| --- | --- | --- |
+| [`init`](/docs/cli/commands/init) | | Initialize a new odoopack project. |
+| [`require`](/docs/cli/commands/require) | `add`, `req` | Add an addon dependency and install it. |
+| [`install`](/docs/cli/commands/install) | `i` | Install all required addons from the lockfile. |
+| [`update`](/docs/cli/commands/update) | `up` | Re-resolve requirements against the registry and reinstall. |
+| [`remove`](/docs/cli/commands/remove) | | Remove an addon from requirements. |
+| [`list`](/docs/cli/commands/list) | `l` | List required addons and their install status. |
+| [`index`](/docs/cli/commands/index-command) | `idx` | Manage registry indexes. |
+| [`cache`](/docs/cli/commands/cache) | | Manage the shared package store. |
+| [`login`](/docs/cli/commands/login) | | Sign in to a registry and store its token. |
+| [`logout`](/docs/cli/commands/logout) | | Forget the token stored for a registry. |
+
+## Global flags
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--config` | `$HOME/.odoopack.yaml` | Path to the config file. |
+
+See [Configuration](/docs/cli/reference/configuration) for config keys and environment variables that apply to all commands.

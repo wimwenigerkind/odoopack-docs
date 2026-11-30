@@ -58,7 +58,13 @@ export default defineConfig({
             label: p.label,
             link: href(p.id),
             icon: p.icon,
-            items: [{ label: 'Overview', slug: `docs/${p.id}` }],
+            items: [
+              { label: 'Overview', slug: `docs/${p.id}` },
+              ...(p.groups ?? []).map((g) => ({
+                label: g.label,
+                items: [{ autogenerate: { directory: `docs/${p.id}/${g.directory}` } }],
+              })),
+            ],
           })),
           // The docs home belongs to no product.
           { exclude: ['/docs'] },
