@@ -5,16 +5,23 @@
 	auto_https off
 }
 
+# On every response, error pages included.
+(security) {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		# Browsers honour this only when it arrives over https, i.e. from the proxy.
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+}
+
 # Unprivileged user, so no port below 1024.
 :8080 {
 	root * {$SITE_ROOT:/srv}
 	encode zstd gzip
 
-	header {
-		X-Content-Type-Options nosniff
-		X-Frame-Options DENY
-		Referrer-Policy strict-origin-when-cross-origin
-	}
+	import security
 
 	# The docs are the whole site until there is a landing page.
 	redir / /docs 302
@@ -33,6 +40,7 @@
 	file_server
 
 	handle_errors 404 {
+		import security
 		rewrite * /404.html
 		file_server
 	}
