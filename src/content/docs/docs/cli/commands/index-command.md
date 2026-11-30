@@ -2,7 +2,7 @@
 title: "index"
 description: "Manage the registry indexes that addons are resolved from. Indexes are stored in `odoopack.json`."
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Manage the registry indexes that addons are resolved from. Indexes are stored in `odoopack.json`.

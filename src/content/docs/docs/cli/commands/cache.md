@@ -2,7 +2,7 @@
 title: "cache"
 description: "Manage the shared package store that installs go through."
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Manage the shared package store that installs go through.

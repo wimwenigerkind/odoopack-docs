@@ -2,7 +2,7 @@
 title: "login"
 description: "Sign in to a registry in the browser and store the token it issues, so that later commands send it automatically."
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Sign in to a registry in the browser and store the token it issues, so that later commands send it automatically.
