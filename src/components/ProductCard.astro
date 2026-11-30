@@ -1,0 +1,73 @@
+---
+import { Icon } from '@astrojs/starlight/components'
+import type { StarlightIcon } from '@astrojs/starlight/types'
+
+interface Props {
+  title: string
+  description: string
+  href: string
+  icon: StarlightIcon
+}
+
+const { title, description, href, icon } = Astro.props
+---
+
+<a class="product-card not-content" href={href}>
+  <span class="icon"><Icon name={icon} size="1.25rem" /></span>
+  <span class="title">{title}</span>
+  <span class="description">{description}</span>
+  <span class="more">Open docs <Icon name="right-arrow" /></span>
+</a>
+
+<style>
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: calc(var(--odp-radius) * 1.4);
+    background: var(--odp-card);
+    color: var(--sl-color-text);
+    text-decoration: none;
+    transition: border-color 150ms, transform 150ms;
+  }
+  .product-card:hover {
+    border-color: var(--sl-color-gray-4);
+    transform: translateY(-2px);
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.25rem;
+    border-radius: calc(var(--odp-radius) * 0.8);
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-text-accent);
+  }
+  .title {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .description {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .more {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 500;
+    color: var(--sl-color-text-accent);
+  }
+  .more :global(svg) {
+    transition: transform 150ms;
+  }
+  .product-card:hover .more :global(svg) {
+    transform: translateX(3px);
+  }
+</style>

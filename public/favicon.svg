@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 32 32">
-  <path d="M16 3 4 9v14l12 6 12-6V9L16 3Zm0 3.2L24.6 10 16 14.3 7.4 10 16 6.2ZM7 12.4l7.5 3.8v9.3L7 21.7v-9.3Zm10.5 13.1v-9.3l7.5-3.8v9.3l-7.5 3.8Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    path { fill: #714b67; }
+    * { stroke: #ea580c; }
     @media (prefers-color-scheme: dark) {
-      path { fill: #c9a3bf; }
+      * { stroke: #f97316; }
     }
   </style>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <polyline points="3.29 7 12 12 20.71 7" />
+  <path d="m7.5 4.27 9 5.15" />
 </svg>

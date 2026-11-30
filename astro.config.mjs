@@ -1,23 +1,65 @@
 // @ts-check
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
+import starlightSidebarTopics from 'starlight-sidebar-topics'
+
+import { href, products } from './src/products.mjs'
 
 export default defineConfig({
   // Canonical addresses, the sitemap and robots.txt are absolute, and this is
   // their host.
   site: 'https://example.com',
-  // about.html rather than about/index.html, so /about answers without a
-  // redirect to /about/.
-  build: { format: 'file' },
+  // Starlight writes "file" builds into its links as /about.html, so pages
+  // build as about/index.html and Caddy answers /about without a redirect.
   trailingSlash: 'never',
+  // Loading the next page on hover makes moving through the docs feel instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     // The pages live in src/content/docs/docs, so they answer at /docs and
     // the root stays free for the landing page in src/pages.
     starlight({
       title: 'odoopack',
+      description: 'Documentation for odoopack, the package manager for Odoo addons.',
+      logo: { src: './src/assets/logo.svg' },
       favicon: '/favicon.svg',
+      customCss: ['@fontsource-variable/geist', '@fontsource-variable/jetbrains-mono', './src/styles/theme.css'],
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/wimwenigerkind/odoopack' }],
-      sidebar: [{ label: 'Docs', items: [{ autogenerate: { directory: 'docs' } }] }],
+      components: {
+        Header: './src/components/overrides/Header.astro',
+        Sidebar: './src/components/overrides/Sidebar.astro',
+        PageTitle: './src/components/overrides/PageTitle.astro',
+      },
+      expressiveCode: {
+        themes: ['github-dark-default', 'github-light-default'],
+        styleOverrides: {
+          borderRadius: 'var(--odp-radius)',
+          borderColor: 'var(--sl-color-hairline)',
+          codeBackground: 'var(--odp-card)',
+          codeFontFamily: 'var(--__sl-font-mono)',
+          uiFontFamily: 'var(--__sl-font)',
+          frames: {
+            shadowColor: 'transparent',
+            terminalTitlebarBackground: 'var(--odp-sunken)',
+            editorTabBarBackground: 'var(--odp-sunken)',
+            editorActiveTabBackground: 'var(--odp-card)',
+            editorActiveTabIndicatorTopColor: 'transparent',
+            editorActiveTabIndicatorBottomColor: 'var(--sl-color-accent)',
+          },
+        },
+      },
+      plugins: [
+        starlightSidebarTopics(
+          products.map((p) => ({
+            id: p.id,
+            label: p.label,
+            link: href(p.id),
+            icon: p.icon,
+            items: [{ label: 'Overview', slug: `docs/${p.id}` }],
+          })),
+          // The docs home belongs to no product.
+          { exclude: ['/docs'] },
+        ),
+      ],
     }),
   ],
 })

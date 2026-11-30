@@ -1,0 +1,13 @@
+---
+title: setup-odoopack
+description: Install the CLI in GitHub and Forgejo Actions, with auth and caching.
+---
+
+`setup-odoopack` installs the odoopack CLI in a GitHub or Forgejo Actions job, signs it in to a private registry and caches the package store.
+
+```yaml
+- uses: wimwenigerkind/setup-odoopack@v0
+  with:
+    cache: true
+- run: odoopack install
+```

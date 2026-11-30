@@ -1,0 +1,9 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro'
+
+// Tags every page with its product, so the search can filter by it.
+const product = Astro.locals.starlightSidebarTopics?.topics.find((t) => t.isCurrent)?.label
+---
+
+<Default />
+{product && <span data-pagefind-filter={`product:${product}`} hidden />}
