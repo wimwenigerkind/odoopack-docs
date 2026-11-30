@@ -12,6 +12,9 @@ export default defineConfig({
   // Starlight writes "file" builds into its links as /about.html, so pages
   // build as about/index.html and Caddy answers /about without a redirect.
   trailingSlash: 'never',
+  // The docs are the whole site until there is a landing page. In the image
+  // Caddy answers / with a real redirect before this page is reached.
+  redirects: { '/': '/docs' },
   // Loading the next page on hover makes moving through the docs feel instant.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [

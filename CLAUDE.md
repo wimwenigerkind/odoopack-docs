@@ -87,12 +87,11 @@ Guidance for Claude Code when working in this repository.
   read the same list.
 - The look follows the registry dashboard: its colors, Geist and its radius,
   as `--odp-*` tokens and Starlight's `--sl-*` tokens in `src/styles/theme.css`.
-- The root page `/` goes through `src/layouts/Layout.astro` with its own
-  `title`, `description` and `path`. Starlight writes the sitemap for all pages.
-- All copy of the non-docs pages lives in `src/i18n/<lang>.ts`; components
-  never hold text.
-- Design tokens live in `src/styles/global.css`; components use them, never
-  raw colors or sizes.
+- Until there is a landing page, `/` redirects to `/docs`: in
+  `astro.config.mjs` for the dev server and in the `Caddyfile` for the image.
+  Starlight writes the sitemap for all pages.
+- Components use the tokens of `src/styles/theme.css`, never raw colors or
+  sizes.
 - Every dependency is pinned exactly (`bunfig.toml`).
 - The docs describe the newest release of each odoopack repository, not its
   main branch. A change to a command, a flag or a file format there comes with
