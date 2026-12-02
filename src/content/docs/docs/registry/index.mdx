@@ -3,4 +3,30 @@ title: Registry
 description: Run your own registry for private addons, with teams and CI access.
 ---
 
-The odoopack registry builds addons from Git repositories, serves them to the CLI and controls who may read them through teams, tokens and workload identity.
+The odoopack registry builds addons from Git repositories and serves them to the CLI. It decides per addon who may read it: everybody, the members of a group, or a CI job through a service account.
+
+## How an addon gets into the registry
+
+1. **A repository is registered** by its Git URL. Its owner is the user who registered it. A private repository is cloned through a git integration, an OAuth connection to GitHub, Bitbucket or Forgejo set up in the owner's profile.
+2. **An addon is registered** in that repository, with a package name such as `acme/health-check` and the subpath of its `__manifest__.py`. One repository can hold many addons.
+3. **The worker syncs it.** Every release tag becomes a version: `v19.0.1.0.0` or `19.0.1.0.0` is published as `19.0.1.0.0`. Every branch becomes a development version: `main` is published as `dev-main`. The worker zips the addon at that commit and stores it with its digest.
+4. **The CLI installs it.** `odoopack require acme/health-check` asks the registry for the addon's versions, and the lockfile records the version and the digest of its zip.
+
+A sync runs when the owner or a group with write access starts it, or on every push through a [webhook](/docs/registry/guides/git-hosts). A published release version never changes: a tag that is moved later is ignored. A development version is rebuilt on each push to its branch, and the builds a lockfile already pinned stay downloadable.
+
+## Who may read an addon
+
+| Reader | Public addon | Private addon |
+| --- | --- | --- |
+| Anonymous | yes, on a public instance | no |
+| Signed in user | yes | owner, admins and members of a group with access |
+| Service account | yes | members of a group with access |
+
+A group grants **read** (download) or **write** (also sync and see build errors) on single addons. Settings, visibility and deletion stay with the owner of the repository. On a **private instance**, anonymous visitors see nothing and public addons are readable for every signed in user.
+
+A reader without access gets "not found", the same answer as for an addon that does not exist, so the registry does not reveal which private addons it has.
+
+## Who signs in
+
+- **People** sign in through the providers the instance configures (GitHub, Bitbucket, Forgejo, Microsoft Entra ID or any OIDC provider), and use the CLI with `odoopack login` or a personal API token.
+- **CI jobs** use a service account: a token of its own, or a short-lived token exchanged for the job's OIDC token through workload identity. See [setup-odoopack](/docs/setup-odoopack/guides/authentication).

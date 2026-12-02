@@ -20,6 +20,7 @@ export const products = [
     label: 'Registry',
     icon: 'server',
     description: 'Run your own registry for private addons, with teams and CI access.',
+    groups: [{ label: 'Guides', directory: 'guides' }],
   },
   {
     id: 'setup-odoopack',
