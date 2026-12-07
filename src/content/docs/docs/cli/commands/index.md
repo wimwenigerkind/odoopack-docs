@@ -14,6 +14,7 @@ Every command operates on the manifest (`odoopack.json`) and lockfile (`odoopack
 | [`require`](/docs/cli/commands/require) | `add`, `req` | Add an addon dependency and install it. |
 | [`install`](/docs/cli/commands/install) | `i` | Install all required addons from the lockfile. |
 | [`update`](/docs/cli/commands/update) | `up` | Re-resolve requirements against the registry and reinstall. |
+| [`outdated`](/docs/cli/commands/outdated) | | Show locked addons that have a newer version or build. |
 | [`remove`](/docs/cli/commands/remove) | | Remove an addon from requirements. |
 | [`list`](/docs/cli/commands/list) | `l` | List required addons and their install status. |
 | [`tree`](/docs/cli/commands/tree) | | Show the resolved dependency tree. |

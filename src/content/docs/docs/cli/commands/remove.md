@@ -2,7 +2,7 @@
 title: "remove"
 description: "Remove an addon from the requirements, the lockfile, and the addons path."
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Remove an addon from the requirements, the lockfile, and the addons path.

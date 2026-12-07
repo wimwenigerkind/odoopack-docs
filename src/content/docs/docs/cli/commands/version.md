@@ -2,7 +2,7 @@
 title: "version"
 description: "Print the version of odoopack and how it was built."
 sidebar:
-  order: 13
+  order: 14
 ---
 
 Print the version of odoopack and how it was built.

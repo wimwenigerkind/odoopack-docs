@@ -2,7 +2,7 @@
 title: "tree"
 description: "Show the resolved dependency tree from the lockfile."
 sidebar:
-  order: 7
+  order: 8
 ---
 
 Show the resolved dependency tree from the lockfile.

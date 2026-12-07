@@ -2,7 +2,7 @@
 title: "logout"
 description: "Forget the token that `login` stored for a registry."
 sidebar:
-  order: 11
+  order: 12
 ---
 
 Forget the token that [`login`](/docs/cli/commands/login) stored for a registry.

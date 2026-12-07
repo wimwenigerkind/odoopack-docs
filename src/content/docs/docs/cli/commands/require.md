@@ -24,7 +24,7 @@ Aliases: `add`, `req`.
 
 ## Arguments
 
-- `<addon>[@<version>]`: the package name and, after `@`, a [constraint](/docs/cli/reference/manifest#constraints): an exact release (`19.0.1.0.0`), a series (`19.0`) or a branch build (`dev-19.0`). Without a version, `require` writes the `odoo_series` of the manifest, so the package follows the newest release of the series:
+- `<addon>[@<version>]`: the package name and, after `@`, a [constraint](/docs/cli/reference/manifest#constraints): an exact release (`19.0.1.0.0`), a series (`19.0`), a prefix (`19.0.1`) or a branch build (`dev-19.0`). Without a version, `require` writes the `odoo_series` of the manifest, so the package follows the newest release of the series:
 
   ```console
   $ odoopack require acme/health-check

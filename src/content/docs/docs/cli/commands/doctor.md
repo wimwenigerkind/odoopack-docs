@@ -2,7 +2,7 @@
 title: "doctor"
 description: "Check the project manifest and lockfile for problems."
 sidebar:
-  order: 12
+  order: 13
 ---
 
 Check the project manifest and lockfile for problems.
@@ -34,7 +34,7 @@ odoopack doctor
 | `odoo_series` | Printed. |
 | `addons_dir` | An error when it is not a directory strictly inside the project, also through symlinks. See [install](/docs/cli/commands/install). |
 | `indexes` | A warning when there is none, since then no addon can be resolved. |
-| `odoopack.lock` | A warning when it is missing or out of date with the manifest. |
+| `odoopack.lock` | A warning when it is missing or out of date with the manifest, an error when it cannot be read or parsed. Up to date, it prints the number of locked packages. |
 
 It does not contact any registry.
 

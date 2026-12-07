@@ -2,7 +2,7 @@
 title: "list"
 description: "List the required addons and whether each is currently installed in the addons path."
 sidebar:
-  order: 6
+  order: 7
 ---
 
 List the required addons and whether each is currently installed in the addons path.

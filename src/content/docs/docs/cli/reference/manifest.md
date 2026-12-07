@@ -58,15 +58,20 @@ Indexes are tried in their order during resolution, and only an index that does 
 
 ## Constraints
 
-A constraint in `require` takes exactly one of three forms. Each keeps its meaning in every release of format version 1.
+A constraint in `require` takes one of four forms. Each keeps its meaning in every release of format version 1.
 
 | Form | Example | Meaning |
 | --- | --- | --- |
-| Release | `19.0.1.0.0` | Exactly this release. Five numbers separated by `.`, without leading zeros; the first two are the Odoo series and must match `odoo_series`. |
 | Series | `19.0` | Must be `odoo_series` itself. The newest release of the series, resolved when the lockfile is written and pinned there until the package is resolved again, by `odoopack update` or by `odoopack install` on a stale lockfile. `require` writes this form when no version is given. |
+| Prefix | `19.0.1`, `19.0.1.2` | The newest release that starts with these numbers: `19.0.1` takes `19.0.1.x.y` and never the next major `19.0.2.0.0`, `19.0.1.2` takes patches of `19.0.1.2` only. Pinned in the lockfile like a series. Needs odoopack 0.0.14 or later. |
+| Release | `19.0.1.0.0` | Exactly this release. |
 | Branch build | `dev-19.0` | The head of a branch, pinned in the lockfile by its commit. The branch name takes `A-Z`, `a-z`, `0-9`, `.`, `_`, `/` and `-`, must not contain `..`, start with `-` or `/`, or end with `/` or `.lock`. A branch named after a series, such as `dev-18.0`, must match `odoo_series`; any other branch name, such as `dev-feature/x`, is not checked against it. |
 
-Anything else is refused, such as `latest`, `^19.0`, `>=19.0.1.0.0`, `19.0.*` or `19.0.1`. The characters `^`, `~`, `<`, `>`, `=`, `*`, `|`, `,` and whitespace are reserved for a range syntax a later format version may add.
+Series, prefix and release are numbers separated by `.`, without leading zeros. The first two are the Odoo series and must match `odoo_series`: an Odoo module is built for one series, so no constraint reaches into another.
+
+A prefix is the way to take fixes without breaking changes. By the convention of Odoo and the OCA, the third number of a version is the major, raised for changes that need a migration; `19.0.1` keeps [`update`](/docs/cli/commands/update) below it, and [`outdated`](/docs/cli/commands/outdated) shows when a new major is out.
+
+Anything else is refused, such as `latest`, `^19.0`, `>=19.0.1.0.0` or `19.0.*`. The characters `^`, `~`, `<`, `>`, `=`, `*`, `|`, `,` and whitespace are reserved for a range syntax a later format version may add.
 
 A dependency of a locked package is met by any release of `odoo_series` and by any branch build, since Odoo depends on a module, not on a version of it. See [Resolution](/docs/cli/reference/lockfile#resolution).
 
